@@ -128,7 +128,7 @@ def mapear(raiz, nome, metrica):
 
 # Gráficos
 
-def g2(ctx):
+def grafico_speedup(ctx):
     """Figura 2: speedup sobre o pandas por operação (conjunto grande)."""
     tm, saida = ctx["tempo_mediana"], ctx["saida"]
     t1 = tm.pivot(index="operacao", columns="biblioteca", values=nome_em(tm.columns, "grande")).loc[list(OPS)]
@@ -147,10 +147,10 @@ def g2(ctx):
                   fontsize=8.5)
     ax.legend(frameon=False, loc="lower right")
     ax.grid(axis="y", visible=False)
-    salvar(fig, saida, "g2_speedup_por_operacao_grande")
+    salvar(fig, saida, "speedup_por_operacao_grande")
 
 
-def g8(ctx):
+def grafico_variacao(ctx):
     """Figura 3: variação do tempo entre execuções (conjunto grande)."""
     br, saida = ctx["brutos_grande"], ctx["saida"]
     sel = ["leitura_csv", "groupby_baixa_cardinalidade", "ordenacao", "pipeline_completo"]
@@ -168,10 +168,10 @@ def g8(ctx):
         ax.set_title(OPS[op], fontsize=10)
         ax.set_ylabel("Tempo (s)")
     fig.tight_layout()
-    salvar(fig, saida, "g8_variacao_entre_execucoes_grande")
+    salvar(fig, saida, "variacao_entre_execucoes_grande")
 
 
-def g3(ctx):
+def grafico_memoria_por_tamanho(ctx):
     """Figura 4: memória por operação nos três tamanhos."""
     mem, saida = ctx["mem"], ctx["saida"]
     sel = ["groupby_baixa_cardinalidade", "ordenacao", "pipeline_completo", "leitura_csv"]
@@ -188,10 +188,10 @@ def g3(ctx):
                 for b in BIB], [NOME[b] for b in BIB], ncol=3, frameon=False, loc="lower center",
                bbox_to_anchor=(0.5, -0.02))
     fig.tight_layout(rect=(0, 0.04, 1, 1))
-    salvar(fig, saida, "g3_memoria_por_tamanho")
+    salvar(fig, saida, "memoria_por_tamanho")
 
 
-def g4(ctx):
+def grafico_groupby_variantes(ctx):
     """Figura 6: memória das variantes do groupby."""
     gb, saida = ctx["gb"], ctx["saida"]
     var = ["pandas", "polars_eager", "polars_eager_select", "polars_lazy_df", "polars_lazy_scan",
@@ -213,10 +213,10 @@ def g4(ctx):
     ax.set_ylabel("Custo de memória (MB, escala log)")
     ax.legend(title="Conjunto", frameon=False, ncol=3, loc="upper right", fontsize=8, title_fontsize=8)
     ax.set_ylim(1, 40000)
-    salvar(fig, saida, "g4_groupby_variantes")
+    salvar(fig, saida, "groupby_variantes")
 
 
-def g5(ctx):
+def grafico_rss_vs_privada(ctx):
     """Figura 5: RSS contra memória privada na leitura (conjunto grande)."""
     mem, saida = ctx["mem"]["grande"], ctx["saida"]
     fig, axs = plt.subplots(1, 2, figsize=(6.5, 3.4), sharey=True)
@@ -235,10 +235,10 @@ def g5(ctx):
     axs[0].legend(frameon=False, loc="upper right", fontsize=8)
     axs[0].set_ylim(0, 21.5)
     fig.tight_layout()
-    salvar(fig, saida, "g5_rss_vs_memoria_privada")
+    salvar(fig, saida, "rss_vs_memoria_privada")
 
 
-def g6(ctx):
+def grafico_pressao_ordenacao(ctx):
     """Figura 7: pico de memória na ordenação comparado com a RAM."""
     mem, saida, ram = ctx["mem"]["grande"], ctx["saida"], ctx["ram_gb"]
     pico = mem.pivot(index="operacao", columns="biblioteca", values="priv_pico_mb_median").loc["ordenacao", BIB] / 1024
@@ -254,7 +254,7 @@ def g6(ctx):
     ax.set_xticks(range(3), [NOME[b] for b in BIB])
     ax.set_ylabel("Pico de memória privada (GB)")
     ax.set_ylim(0, max(25.5, pico.max() * 1.15))
-    salvar(fig, saida, "g6_pressao_ordenacao_grande")
+    salvar(fig, saida, "pressao_ordenacao_grande")
 
 
 # Principal
@@ -298,12 +298,12 @@ def main():
         ctx["ram_gb"] = 19.83  # RAM da máquina usada no TCC
 
     # (descrição, função, dados necessários)
-    plano = [("g2 (Figura 2: speedup por operação)", g2, ["tempo_mediana"]),
-             ("g8 (Figura 3: variação entre execuções)", g8, ["brutos_grande"]),
-             ("g3 (Figura 4: memória por tamanho)", g3, ["mem"]),
-             ("g5 (Figura 5: RSS contra memória privada)", g5, ["mem"]),
-             ("g4 (Figura 6: variantes do agrupamento)", g4, ["gb"]),
-             ("g6 (Figura 7: pressão na ordenação)", g6, ["mem"])]
+    plano = [("Figura 2 (speedup por operação)", grafico_speedup, ["tempo_mediana"]),
+             ("Figura 3 (variação entre execuções)", grafico_variacao, ["brutos_grande"]),
+             ("Figura 4 (memória por tamanho)", grafico_memoria_por_tamanho, ["mem"]),
+             ("Figura 5 (RSS contra memória privada)", grafico_rss_vs_privada, ["mem"]),
+             ("Figura 6 (variantes do agrupamento)", grafico_groupby_variantes, ["gb"]),
+             ("Figura 7 (pressão na ordenação)", grafico_pressao_ordenacao, ["mem"])]
     print(f"Gerando gráficos em {saida.resolve()}")
     feitos = 0
     for nome, fn, precisa in plano:

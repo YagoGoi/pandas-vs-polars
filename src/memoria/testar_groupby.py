@@ -88,7 +88,7 @@ def main():
     plano = [(r, v) for r in range(1, a.execucoes + 1) for v in VARIANTES]
     random.Random(a.seed).shuffle(plano)
     for i, (r, v) in enumerate(plano, 1):
-        cmd = [Path(__file__).resolve(), "--worker", "--variante", v, "--dados", a.dados]
+        cmd = [Path(__file__).resolve(), "--worker", "--variante", v, "--dados", a.dados, "--saida", a.saida]
         if a.parquet:
             cmd += ["--parquet", a.parquet]
         res = executar_worker(cmd)

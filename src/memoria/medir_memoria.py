@@ -75,7 +75,8 @@ def main():
     plano = [(r, lib, op) for r in range(1, a.execucoes + 1) for lib in BIBLIOTECAS for op in a.operacoes]
     rng.shuffle(plano)  # para o cache de disco não favorecer sempre as mesmas medições
     for i, (r, lib, op) in enumerate(plano, 1):
-        cmd = [Path(__file__).resolve(), "--worker", "--lib", lib, "--op", op, "--csv", a.csv, "--dados", a.dados]
+        cmd = [Path(__file__).resolve(), "--worker", "--lib", lib, "--op", op, "--csv", a.csv, "--dados", a.dados,
+               "--saida", a.saida]
         if a.parquet:
             cmd += ["--parquet", a.parquet]
         res = executar_worker(cmd)
