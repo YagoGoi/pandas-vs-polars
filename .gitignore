@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Dados do projeto (grandes demais para o GitHub; ver dados/README.md)
+dados/*
+!dados/README.md
