@@ -1,0 +1,22 @@
+parametro,valor
+python,3.13.9
+sistema,Windows-11-10.0.26300-SP0
+pandas,3.1.0
+polars,2.0.0
+pyarrow,26.0.0
+csv_arquivo,veiculos.csv
+csv_tamanho_mb,1909.51
+csv_linhas_dados,13543362
+csv_colunas,18
+csv_cabecalho,"vin_pattern,VIN,Model Year,Make Code,Model Name,Inspection Date,Odometer Reading,Fuel Type,Hybrid,Vehicle Weight Class,NYVIP Unit Number,Inspection Certificate Number,Emission Control Device Check,Safety Inspection Result,displacement_l,cylinders,horsepower,fuel_type"
+parquet_arquivo,veiculos.parquet
+parquet_tamanho_mb,530.18
+parquet_linhas,13543362
+parquet_colunas,18
+parquet_row_groups,136
+parquet_compressao,SNAPPY
+parquet_criado_por,parquet-cpp-arrow version 25.0.1
+linhas_csv_igual_parquet,True
+colunas_so_no_csv,
+colunas_so_no_parquet,
+linhas_amostra_csv,500000

@@ -1,0 +1,19 @@
+parametro,valor
+data_execucao,2026-10-24T04:26:31
+sistema_operacional,Windows-11-10.0.26300-SP0
+processador,"Intel64 Family 6 Model 142 Stepping 12, GenuineIntel"
+nucleos_fisicos,4
+nucleos_logicos,8
+ram_total_gb,19.83
+python,3.13.9
+pandas,3.1.0
+polars,2.0.0
+numpy,2.5.4
+pyarrow,26.0.0
+execucoes_validas,10
+execucoes_warmup_descartadas,1
+seed_ordem,42
+arquivo_csv,veiculos_500mb.csv
+tamanho_csv_mb,1909.5
+tamanho_parquet_mb,467.0
+linhas_dataset,13543362

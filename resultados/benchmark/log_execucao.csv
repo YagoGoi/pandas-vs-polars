@@ -1,0 +1,4 @@
+tamanho,etapa,inicio,duracao_s,status
+200mb,benchmark,2026-10-24T03:35:55,1027.0,ok
+500mb,benchmark,2026-10-24T03:53:02,2009.7,ok
+1gb,benchmark,2026-10-24T04:26:31,5130.7,ok
